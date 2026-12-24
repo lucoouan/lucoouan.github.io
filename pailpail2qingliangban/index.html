@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pailpail2轻量版_轻量补丁工具_极简安装与更新指南</title>
+<meta name="description" content="pailpail2轻量版专注小体积轻量化补丁体验，提供版本差异解析、安装更新指引与常见问题说明，帮助玩家快速完成日常使用与安全更新。">
+<meta name="keywords" content="pailpail2轻量版,轻量补丁工具,极简安装,补丁更新指南">
+<meta name="author" content="pailpail2轻量版">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://www.pailpail2-light.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="pailpail2轻量版_轻量补丁工具_极简安装与更新指南">
+<meta property="og:description" content="pailpail2轻量版专注小体积轻量化补丁体验，提供版本差异解析、安装更新指引与常见问题说明。">
+<meta property="og:locale" content="zh_CN">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "pailpail2轻量版",
+  "alternateName": "pailpail2轻量版品牌页",
+  "url": "https://www.pailpail2-light.example/",
+  "description": "pailpail2轻量版小体积轻量化补丁体验与安装更新指南。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "pailpail2轻量版",
+    "url": "https://www.pailpail2-light.example/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.pailpail2-light.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#2f6f6b;
+  --brand-dark:#1f4f4c;
+  --brand-soft:#dfeeec;
+  --accent:#d98b3a;
+  --ink:#1b2426;
+  --ink-2:#46565a;
+  --ink-3:#6d7f83;
+  --line:#d5e0de;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(27,36,38,.08);
+  --max:1120px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus-visible{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px;}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 1.125rem;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;border-radius:0 0 8px 0;}
+.skip:focus{left:0;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,248,247,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;}
+.logo{font-size:1.15rem;font-weight:800;letter-spacing:.02em;color:var(--brand-dark);display:flex;align-items:center;gap:.5rem;}
+.logo .dot{width:.72rem;height:.72rem;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block;flex:none;}
+.nav-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);cursor:pointer;
+}
+.nav-toggle span{display:block;width:1.15rem;height:2px;background:var(--ink);position:relative;}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:100%;height:2px;background:var(--ink);}
+.nav-toggle span::before{top:-6px;}
+.nav-toggle span::after{top:6px;}
+.main-nav{display:none;}
+.main-nav.open{display:block;}
+.main-nav ul{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:.15rem;}
+.main-nav a{
+  display:block;padding:.6rem .75rem;border-radius:9px;color:var(--ink-2);font-weight:600;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;}
+.main-nav a.active{background:var(--brand);color:#fff;}
+.header-cta{
+  display:none;background:var(--brand);color:#fff;padding:.55rem 1.05rem;border-radius:999px;font-weight:700;font-size:.92rem;
+}
+.header-cta:hover{background:var(--brand-dark);text-decoration:none;}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:3rem 0 3.25rem;}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(60% 90% at 88% 8%,rgba(217,139,58,.20),transparent 62%),
+    radial-gradient(70% 100% at 4% 92%,rgba(47,111,107,.22),transparent 60%),
+    linear-gradient(180deg,#ffffff 0%,var(--bg) 100%);
+}
+.hero-grid{display:grid;gap:2rem;align-items:center;}
+.hero h1{font-size:1.95rem;line-height:1.3;margin:0 0 .9rem;letter-spacing:-.01em;}
+.hero h1 .hl{color:var(--brand-dark);}
+.hero p.lead{color:var(--ink-2);font-size:1.03rem;margin:0 0 1.5rem;max-width:36rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.3rem;border-radius:999px;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,111,107,.25);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--brand-dark);}
+.btn-ghost:hover{background:var(--card);border-color:var(--brand);transform:translateY(-2px);text-decoration:none;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.85rem .7rem;text-align:center;}
+.stat b{display:block;font-size:1.35rem;color:var(--brand-dark);line-height:1.2;}
+.stat span{font-size:.8rem;color:var(--ink-3);}
+.hero-visual{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:.9rem;box-shadow:var(--shadow);
+  transform:rotate(-.6deg);
+}
+.hero-visual img{border-radius:14px;}
+
+/* section basics */
+section{padding:3rem 0;}
+.section-head{max-width:46rem;margin:0 auto 2rem;text-align:center;}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-soft);padding:.28rem .8rem;border-radius:999px;margin-bottom:.8rem;
+}
+h2{font-size:1.5rem;line-height:1.35;margin:0 0 .6rem;}
+.section-head p{color:var(--ink-2);margin:0;font-size:.98rem;}
+.alt{background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-bottom:1.5rem;}
+.tag{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  padding:.45rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600;cursor:pointer;
+  transition:all .18s ease;font-family:inherit;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark);}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.filter-status{text-align:center;color:var(--ink-3);font-size:.88rem;margin:0 0 1.25rem;min-height:1.4em;}
+
+/* cards */
+.cards{display:grid;gap:1.1rem;grid-template-columns:1fr;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd4d0;}
+.card img{aspect-ratio:16/9;object-fit:cover;}
+.card-body{padding:1.05rem 1.1rem 1.25rem;display:flex;flex-direction:column;flex:1;}
+.card h3{font-size:1.08rem;margin:.2rem 0 .5rem;line-height:1.4;}
+.card p{color:var(--ink-2);font-size:.93rem;margin:0 0 .9rem;}
+.card .meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;font-size:.85rem;color:var(--ink-3);}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);padding:.15rem .6rem;border-radius:999px;align-self:flex-start;margin-bottom:.35rem;}
+.card.is-hidden{display:none;}
+
+/* version table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);}
+table{width:100%;border-collapse:collapse;min-width:560px;}
+th,td{padding:.85rem 1rem;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line);}
+th{background:var(--brand-soft);color:var(--brand-dark);font-weight:700;white-space:nowrap;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:#f7fbfa;}
+
+/* steps */
+.steps{display:grid;gap:1rem;counter-reset:step;}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.2rem;
+  position:relative;padding-left:3.6rem;
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:1.1rem;top:1.05rem;
+  width:1.85rem;height:1.85rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.9rem;
+}
+.step h3{margin:.1rem 0 .4rem;font-size:1.02rem;}
+.step p{margin:0;color:var(--ink-2);font-size:.93rem;}
+
+/* faq */
+.faq-list{display:grid;gap:.75rem;max-width:52rem;margin:0 auto;}
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:border-color .18s ease;
+}
+details[open]{border-color:var(--brand);}
+summary{
+  cursor:pointer;padding:1rem 1.1rem;font-weight:700;font-size:.98rem;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"+";font-size:1.3rem;color:var(--brand);font-weight:700;line-height:1;transition:transform .2s ease;}
+details[open] summary::after{content:"−";}
+details .faq-body{padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.93rem;margin:0;}
+
+/* interaction panel */
+.interact{
+  background:linear-gradient(135deg,var(--brand-dark),#2d7a74);
+  color:#fff;border-radius:20px;padding:2rem 1.4rem;text-align:center;
+  box-shadow:0 16px 40px rgba(31,79,76,.28);
+}
+.interact h2{color:#fff;margin-bottom:.5rem;}
+.interact p{color:#d8ecea;margin:0 auto 1.5rem;max-width:36rem;font-size:.96rem;}
+.act-btns{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;}
+.act{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.7rem 1.2rem;border-radius:999px;font-weight:700;font-size:.93rem;cursor:pointer;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#fff;
+  transition:all .18s ease;font-family:inherit;
+}
+.act:hover{background:rgba(255,255,255,.26);transform:translateY(-2px);}
+.act.on{background:#fff;color:var(--brand-dark);border-color:#fff;}
+.act.on:hover{background:#f0f8f7;}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.5rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .28s ease;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.act-status{color:#cde5e2;font-size:.88rem;margin-top:1.1rem;min-height:1.3em;}
+
+/* footer */
+.site-footer{background:#17292b;color:#b9cdcc;padding:2.6rem 0 1.6rem;margin-top:.5rem;}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:1fr;}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .75rem;}
+.site-footer a{color:#cfe3e1;}
+.site-footer a:hover{color:#fff;}
+.footer-list{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.92rem;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;font-size:.84rem;color:#8ea6a5;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1rem;bottom:1.2rem;z-index:90;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--brand-dark);font-size:1.1rem;font-weight:800;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:all .25s ease;
+}
+.to-top.show{opacity:1;visibility:visible;}
+.to-top:hover{background:var(--brand);color:#fff;}
+
+/* breakpoints */
+@media (min-width:768px){
+  .hero{padding:4rem 0 4.25rem;}
+  .hero h1{font-size:2.5rem;}
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:2.5rem;}
+  .cards{grid-template-columns:repeat(2,1fr);}
+  h2{font-size:1.75rem;}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr;}
+  .interact{padding:2.6rem 2rem;}
+  section{padding:3.6rem 0;}
+}
+@media (min-width:1024px){
+  .nav-toggle{display:none;}
+  .main-nav{display:block;}
+  .main-nav ul{flex-direction:row;gap:.2rem;margin:0;}
+  .main-nav a{padding:.5rem .9rem;font-size:.95rem;}
+  .header-cta{display:inline-flex;}
+  .hero h1{font-size:2.9rem;}
+  .cards{grid-template-columns:repeat(3,1fr);}
+  .steps{grid-template-columns:repeat(3,1fr);}
+  .hero-stats{margin-top:.2rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="pailpail2轻量版 首页">
+      <span class="dot" aria-hidden="true"></span>pailpail2轻量版
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">版本定位</a></li>
+        <li><a href="#versions">版本对照</a></li>
+        <li><a href="#install">安装更新</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#support">互动与反馈</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#install">查看安装指引</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span class="hl">pailpail2轻量版</span>，把小体积的轻量补丁做到干净、稳定、好上手</h1>
+        <p class="lead">pailpail2轻量版围绕“小体积、少依赖、快更新”三个目标展开，保留核心功能的同时压缩冗余资源，适合频繁切换设备、在意网络流量与安装速度的用户。页面汇总版本差异、安装步骤与使用建议，方便一次看明白。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install">获取安装与更新指引</a>
+          <a class="btn btn-ghost" href="#versions">对比各版本差异</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>轻量</b><span>精简资源占用</span></div>
+          <div class="stat"><b>快速</b><span>更新流程更短</span></div>
+          <div class="stat"><b>稳定</b><span>核心功能保留</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=70" alt="电路板与芯片特写，象征 pailpail2轻量版的轻量化补丁与资源优化" width="900" height="600" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">版本定位</span>
+        <h2>pailpail2轻量版为什么更适合日常使用</h2>
+        <p>它不是简单删功能，而是重新梳理资源加载顺序，把日常高频部分放在最前，低频内容按需加载，从而获得更轻的启动与更短的操作路径。</p>
+      </div>
+      <div class="cards" id="featureCards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=700&q=70" alt="开发者在笔记本上调试代码，对应 pailpail2轻量版的轻量结构与依赖精简" width="700" height="394" loading="lazy">
+          <div class="card-body">
+            <span class="badge">结构精简</span>
+            <h3>依赖更少，启动更轻</h3>
+            <p>pailpail2轻量版移除不常用模块，合并重复资源，页面加载与运行占用都更节制，长时间挂着也不容易拖慢设备。</p>
+            <div class="meta"><span>轻量补丁工具</span><span>阅读 2 分钟</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=700&q=70" alt="多人协作讨论界面方案，对应 pailpail2轻量版的更新与版本管理" width="700" height="394" loading="lazy">
+          <div class="card-body">
+            <span class="badge">更新节奏</span>
+            <h3>小步更新，风险更低</h3>
+            <p>每次更新只改动必要部分，缩小变更范围，出现异常时也更容易定位与回退，日常维护成本明显下降。</p>
+            <div class="meta"><span>更新指南</span><span>阅读 3 分钟</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=70" alt="桌面显示代码编辑器，对应 pailpail2轻量版极简安装流程" width="700" height="394" loading="lazy">
+          <div class="card-body">
+            <span class="badge">极简安装</span>
+            <h3>步骤更短，新手友好</h3>
+            <p>安装与更新流程压缩为少量清晰步骤，关键选项都有说明，第一次接触也能按指引顺序完成配置。</p>
+            <div class="meta"><span>极简安装</span><span>阅读 2 分钟</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="versions">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">版本对照</span>
+        <h2>pailpail2轻量版与其他版本的能力差异</h2>
+        <p>选择前先看用途：日常使用看重流畅与体积，深入调试看重可选模块与扩展能力。下表按常见使用场景整理差异。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按场景筛选版本">
+        <button class="tag active" data-filter="all">全部</button>
+        <button class="tag" data-filter="daily">日常使用</button>
+        <button class="tag" data-filter="debug">调试开发</button>
+        <button class="tag" data-filter="mobile">移动场景</button>
+      </div>
+      <p class="filter-status" id="filterStatus" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only" style="position:absolute;left:-9999px">pailpail2轻量版与完整版、移动精简版对照</caption>
+          <thead>
+            <tr>
+              <th scope="col">版本</th>
+              <th scope="col">体积定位</th>
+              <th scope="col">适用场景</th>
+              <th scope="col">主要取舍</th>
+            </tr>
+          </thead>
+          <tbody id="versionRows">
+            <tr data-cat="daily mobile">
+              <td><strong>pailpail2轻量版</strong></td>
+              <td>资源精简，依赖较少</td>
+              <td>日常使用、低配设备、移动网络</td>
+              <td>不附带低频扩展模块，需要时手动加装</td>
+            </tr>
+            <tr data-cat="debug">
+              <td>完整版</td>
+              <td>保留全部组件</td>
+              <td>调试开发、需要扩展能力</td>
+              <td>体积与占用更高，启动相对更慢</td>
+            </tr>
+            <tr data-cat="mobile daily">
+              <td>移动精简版</td>
+              <td>面向小屏与弱流量环境</td>
+              <td>外出、临时查看、移动网络</td>
+              <td>界面进一步简化，部分选项改为二级菜单</td>
+            </tr>
+            <tr data-cat="debug mobile">
+              <td>便携组合</td>
+              <td>可携带，按需加载</td>
+              <td>多设备切换、临时排错</td>
+              <td>首次配置稍多，需注意路径一致性</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">安装更新</span>
+        <h2>pailpail2轻量版安装与更新流程</h2>
+        <p>按顺序完成下面三步即可进入使用状态。更新时建议先保留旧版本配置，确认新版本运行正常后再清理。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>确认环境与版本</h3>
+          <p>先核对当前系统版本与已有配置，确认选择的是 pailpail2轻量版安装源，避免与完整版混淆造成路径冲突。</p>
+        </div>
+        <div class="step">
+          <h3>执行极简安装</h3>
+          <p>按指引完成安装，保留默认选项即可。若曾安装过其他版本，建议先清理旧缓存，减少残留文件带来的干扰。</p>
+        </div>
+        <div class="step">
+          <h3>首次启动自检</h3>
+          <p>启动后检查核心功能是否正常，确认资源加载与常用设置无误，再根据需要补充可选模块。</p>
+        </div>
+        <div class="step">
+          <h3>小步增量更新</h3>
+          <p>后续更新以增量为主，只替换变更部分。更新前保留一份配置备份，便于出现异常时快速恢复。</p>
+        </div>
+        <div class="step">
+          <h3>日常维护建议</h3>
+          <p>定期清理临时缓存，避免同时运行多个同类补丁工具，减少资源争用，让轻量优势持续保持。</p>
+        </div>
+        <div class="step">
+          <h3>异常排查顺序</h3>
+          <p>先看日志，再核对路径与权限，最后尝试回退上一个稳定版本。多数问题来自配置残留而非核心功能。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于 pailpail2轻量版的常见疑问</h2>
+        <p>点击展开查看说明，内容覆盖版本选择、安装方式与日常维护。</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>pailpail2轻量版和完整版能同时使用吗？</summary>
+          <p class="faq-body">建议只保留一个主版本运行。若确实需要同时使用，请分别设置独立路径与配置目录，避免文件互相覆盖导致设置错乱。</p>
+        </details>
+        <details>
+          <summary>轻量版会不会缺少必要功能？</summary>
+          <p class="faq-body">核心功能全部保留，精简的是低频扩展与冗余资源。基础使用、常规更新和常用配置项都在其中，只是部分高级选项需要手动补充。</p>
+        </details>
+        <details>
+          <summary>更新后出现异常应该怎么处理？</summary>
+          <p class="faq-body">先回退到上一个稳定版本，清理临时缓存，再核对配置是否被旧版本覆盖。确认原因后重新执行增量更新即可。</p>
+        </details>
+        <details>
+          <summary>移动网络环境下安装是否会消耗大量流量？</summary>
+          <p class="faq-body">pailpail2轻量版体积较小，安装包下载压力有限。建议在稳定网络下完成首次安装，后续更新多采用增量方式，流量消耗更低。</p>
+        </details>
+        <details>
+          <summary>长期使用是否需要定期清理缓存？</summary>
+          <p class="faq-body">建议每隔一段时间清理一次临时目录，尤其在频繁更新之后。缓存清理不会影响主配置，但请先确认没有正在进行的更新任务。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="alt">
+    <div class="wrap">
+      <div class="interact">
+        <h2>觉得这份 pailpail2轻量版指南有用？</h2>
+        <p>你的点赞、收藏与分享会帮助更多需要轻量补丁工具的用户找到这里，也能让我们继续完善安装更新说明。</p>
+        <div class="act-btns">
+          <button class="act" id="likeBtn" aria-pressed="false">👍 点赞 <span id="likeCount">128</span></button>
+          <button class="act" id="favBtn" aria-pressed="false">☆ 收藏</button>
+          <button class="act" id="copyBtn">🔗 复制链接</button>
+          <button class="act" id="shareBtn">📤 分享提示</button>
+        </div>
+        <p class="act-status" id="actStatus" aria-live="polite">当前未进行任何操作</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>pailpail2轻量版</h3>
+        <p style="margin:0;font-size:.92rem;line-height:1.8;">专注轻量补丁工具的小体积体验，提供版本对照、极简安装与补丁更新指南，帮助用户在低配置与移动网络环境下也能顺畅使用。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul class="footer-list">
+          <li><a href="#about">版本定位</a></li>
+          <li><a href="#versions">版本对照</a></li>
+          <li><a href="#install">安装更新</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul class="footer-list">
+          <li>更新前先备份配置</li>
+          <li>避免多版本同时运行</li>
+          <li>异常时优先查看日志</li>
+          <li>定期清理临时缓存</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 pailpail2轻量版 · 轻量补丁工具使用指南</span>
+      <span>内容整理于 2026/12/24</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 版本筛选 */
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#versionRows tr'));
+  var status = document.getElementById('filterStatus');
+  function applyFilter(key, label){
+    var count = 0;
+    rows.forEach(function(r){
+      var cats = (r.getAttribute('data-cat') || '').split(/\s+/);
+      var show = key === 'all' || cats.indexOf(key) !== -1;
+      r.style.display = show ? '' : 'none';
+      if(show) count++;
+    });
+    status.textContent = '当前筛选：' + label + '，共显示 ' + count + ' 个版本';
+  }
+  tags.forEach(function(t){
+    t.addEventListener('click', function(){
+      tags.forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      applyFilter(t.getAttribute('data-filter'), t.textContent);
+    });
+  });
+  applyFilter('all','全部');
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var base = parseInt(likeCount.textContent, 10);
+  var actStatus = document.getElementById('actStatus');
+  likeBtn.addEventListener('click', function(){
+    var on = !likeBtn.classList.contains('on');
+    likeBtn.classList.toggle('on', on);
+    likeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    likeCount.textContent = on ? (base + 1) : base;
+    actStatus.textContent = on ? '已点赞，感谢支持' : '已取消点赞';
+    showToast(on ? '点赞成功，+1' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = !favBtn.classList.contains('on');
+    favBtn.classList.toggle('on', on);
+    favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    favBtn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+    actStatus.textContent = on ? '已收藏本页，方便稍后查看' : '已取消收藏';
+    showToast(on ? '收藏成功' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){
+      actStatus.textContent = '链接已复制';
+      showToast('链接已复制到剪贴板');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){
+        fallbackCopy(url); done();
+      });
+    } else {
+      fallbackCopy(url); done();
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    actStatus.textContent = '可通过浏览器菜单分享本页';
+    if(navigator.share){
+      navigator.share({
+        title: document.title,
+        text: 'pailpail2轻量版安装更新指南',
+        url: window.location.href
+      }).catch(function(){});
+    } else {
+      showToast('请使用浏览器地址栏的分享功能');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
